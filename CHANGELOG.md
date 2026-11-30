@@ -1,3 +1,6 @@
+## v26.3.17 (2026-11-30)
+ * Fix site query selecting dropped orgs_org.is_active column
+
 ## v26.3.16 (2026-11-24)
  * Make the database pool size configurable, defaulting to 8 open and 2 idle connections
 
