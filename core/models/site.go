@@ -86,7 +86,7 @@ SELECT ROW_TO_JSON(r) FROM (
             'id', k.id, 'uuid', k.uuid, 'is_active', k.is_active, 'last_indexed_on', k.last_indexed_on,
             'color_styles', COALESCE(k.config->'color_styles', '{}')
         ) AS source,
-        JSON_BUILD_OBJECT('id', o.id, 'is_active', o.is_active, 'features', o.features) AS org
+        JSON_BUILD_OBJECT('id', o.id, 'is_active', o.deleted_on IS NULL, 'features', o.features) AS org
       FROM knowledge_helpsite s
       JOIN knowledge_knowledgesource k ON k.id = s.source_id
       JOIN orgs_org o ON o.id = k.org_id
