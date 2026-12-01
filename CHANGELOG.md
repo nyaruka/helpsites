@@ -1,3 +1,6 @@
+## v26.3.18 (2026-12-01)
+ * Read deleted_on for knowledge sources and articles, and test that a deleted source or section hides its site and articles
+
 ## v26.3.17 (2026-11-30)
  * Fix site query selecting dropped orgs_org.is_active column
 
