@@ -29,7 +29,7 @@ func TestLoadSite(t *testing.T) {
 	assert.Equal(t, "#ffffff", site.HeaderTextColor())
 	assert.Equal(t, "", site.ChatChannel)
 	assert.Equal(t, testdb.Org1, site.Org.ID)
-	assert.False(t, site.Source.IsActive == false)
+	assert.True(t, site.Source.IsActive)
 
 	assert.Equal(t, []models.ColumnColor{}, site.ColumnColors())
 
@@ -64,6 +64,15 @@ func TestLoadSite(t *testing.T) {
 	require.NoError(t, err)
 	loaded, err = models.LoadSiteByUUID(ctx, rt.DB, site.UUID)
 	require.NoError(t, err)
+	assert.False(t, loaded.IsAvailable())
+
+	// nor is a site whose source is deleted
+	testdb.AddFeature(t, rt, testdb.Org1, models.FeatureAgents)
+	_, err = rt.DB.ExecContext(ctx, `UPDATE knowledge_knowledgesource SET deleted_on = NOW() WHERE id = $1`, site.Source.ID)
+	require.NoError(t, err)
+	loaded, err = models.LoadSiteByUUID(ctx, rt.DB, site.UUID)
+	require.NoError(t, err)
+	assert.False(t, loaded.Source.IsActive)
 	assert.False(t, loaded.IsAvailable())
 }
 
