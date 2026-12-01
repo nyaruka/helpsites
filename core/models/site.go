@@ -83,7 +83,7 @@ SELECT ROW_TO_JSON(r) FROM (
              WHERE c.org_id = o.id AND c.uuid::text = s.config->>'chat_channel' AND c.channel_type = 'WCH' AND c.is_active
         ) AS chat_channel,
         JSON_BUILD_OBJECT(
-            'id', k.id, 'uuid', k.uuid, 'is_active', k.is_active, 'last_indexed_on', k.last_indexed_on,
+            'id', k.id, 'uuid', k.uuid, 'is_active', k.deleted_on IS NULL, 'last_indexed_on', k.last_indexed_on,
             'color_styles', COALESCE(k.config->'color_styles', '{}')
         ) AS source,
         JSON_BUILD_OBJECT('id', o.id, 'is_active', o.deleted_on IS NULL, 'features', o.features) AS org

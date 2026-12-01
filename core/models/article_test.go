@@ -33,6 +33,8 @@ func TestArticles(t *testing.T) {
 	testdb.InsertArticle(t, rt, source, started, "Gone", "gone", testdb.ArticleOptions{Inactive: true})
 	invoices := testdb.InsertArticle(t, rt, source, billing, "Invoices", "invoices", testdb.ArticleOptions{BodyHTML: "<p>About invoices.</p>"})
 	testdb.InsertArticle(t, rt, source, draftSection, "Hidden", "hidden", testdb.ArticleOptions{BodyHTML: "<p>In a draft section.</p>"})
+	deletedSection := testdb.InsertSection(t, rt, source, "Old", "old", testdb.ArticleOptions{Inactive: true})
+	testdb.InsertArticle(t, rt, source, deletedSection, "Orphan", "orphan", testdb.ArticleOptions{BodyHTML: "<p>In a deleted section.</p>"})
 
 	// another workspace's articles are never ours
 	other := testdb.HelpdeskSource(t, rt, testdb.Org2)
@@ -58,6 +60,10 @@ func TestArticles(t *testing.T) {
 	assert.Equal(t, empty, section.ID) // exists, though it lists nothing
 
 	section, err = models.LoadSection(ctx, rt.DB, source, "drafts")
+	require.NoError(t, err)
+	assert.Nil(t, section)
+
+	section, err = models.LoadSection(ctx, rt.DB, source, "old")
 	require.NoError(t, err)
 	assert.Nil(t, section)
 
