@@ -63,15 +63,15 @@ JSON_BUILD_OBJECT('id', p.id, 'uuid', p.uuid, 'slug', p.slug, 'title', p.title) 
 
 // a readable article is one that's published in a section that's published
 const sqlReadable = `
-a.source_id = $1 AND a.is_active AND a.status = 'P' AND p.is_active AND p.status = 'P'`
+a.source_id = $1 AND a.deleted_on IS NULL AND a.status = 'P' AND p.deleted_on IS NULL AND p.status = 'P'`
 
 const sqlSelectSections = `
 SELECT ROW_TO_JSON(r) FROM (
     SELECT ` + sqlArticleColumns + `, (
-        SELECT COUNT(*) FROM knowledge_article c WHERE c.parent_id = a.id AND c.is_active AND c.status = 'P'
+        SELECT COUNT(*) FROM knowledge_article c WHERE c.parent_id = a.id AND c.deleted_on IS NULL AND c.status = 'P'
     ) AS num_articles
       FROM knowledge_article a
-     WHERE a.source_id = $1 AND a.parent_id IS NULL AND a.is_active AND a.status = 'P'
+     WHERE a.source_id = $1 AND a.parent_id IS NULL AND a.deleted_on IS NULL AND a.status = 'P'
   ORDER BY a.sort_order, a.title
 ) r WHERE r.num_articles > 0;`
 
@@ -90,7 +90,7 @@ const sqlSelectSection = `
 SELECT ROW_TO_JSON(r) FROM (
     SELECT ` + sqlArticleColumns + `
       FROM knowledge_article a
-     WHERE a.source_id = $1 AND a.parent_id IS NULL AND a.slug = $2 AND a.is_active AND a.status = 'P'
+     WHERE a.source_id = $1 AND a.parent_id IS NULL AND a.slug = $2 AND a.deleted_on IS NULL AND a.status = 'P'
 ) r;`
 
 // LoadSection loads the published section with the given slug, or nil if there isn't one
