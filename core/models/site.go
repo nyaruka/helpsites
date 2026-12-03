@@ -80,7 +80,7 @@ SELECT ROW_TO_JSON(r) FROM (
         s.id, s.uuid, s.title, s.tagline, s.footer, s.domain, s.domain_verified_on, s.is_enabled, s.config, s.redirects,
         (
             SELECT c.uuid FROM channels_channel c
-             WHERE c.org_id = o.id AND c.uuid::text = s.config->>'chat_channel' AND c.channel_type = 'WCH' AND c.is_active
+             WHERE c.org_id = o.id AND c.uuid::text = s.config->>'chat_channel' AND c.channel_type = 'WCH' AND c.deleted_on IS NULL
         ) AS chat_channel,
         JSON_BUILD_OBJECT(
             'id', k.id, 'uuid', k.uuid, 'is_active', k.deleted_on IS NULL, 'last_indexed_on', k.last_indexed_on,

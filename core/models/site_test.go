@@ -76,6 +76,24 @@ func TestLoadSite(t *testing.T) {
 	assert.False(t, loaded.IsAvailable())
 }
 
+func TestLoadSiteChatChannel(t *testing.T) {
+	ctx, rt := testsuite.Runtime(t)
+
+	chUUID := testdb.InsertWebChatChannel(t, rt, testdb.Org1)
+	site := testdb.InsertSite(t, rt, testdb.Org1, "Nyaruka Help", testdb.SiteOptions{
+		Domain: "help.nyaruka.com", Verified: true, Enabled: true,
+		Config: map[string]string{models.ConfigChatChannel: chUUID},
+	})
+	assert.Equal(t, chUUID, site.ChatChannel)
+
+	// a deleted channel isn't chatted through
+	_, err := rt.DB.ExecContext(ctx, `UPDATE channels_channel SET deleted_on = NOW() WHERE uuid = $1`, chUUID)
+	require.NoError(t, err)
+	loaded, err := models.LoadSiteByUUID(ctx, rt.DB, site.UUID)
+	require.NoError(t, err)
+	assert.Equal(t, "", loaded.ChatChannel)
+}
+
 func TestNormalizeDomain(t *testing.T) {
 	assert.Equal(t, "help.nyaruka.com", models.NormalizeDomain("help.nyaruka.com"))
 	assert.Equal(t, "help.nyaruka.com", models.NormalizeDomain("WWW.Help.Nyaruka.com:443"))
