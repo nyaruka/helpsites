@@ -30,10 +30,10 @@ func TestArticles(t *testing.T) {
 	})
 	setup := testdb.InsertArticle(t, rt, source, started, "Setup", "setup", testdb.ArticleOptions{BodyHTML: "<p>Set things up.</p>", SortOrder: 2})
 	testdb.InsertArticle(t, rt, source, started, "Draft", "draft", testdb.ArticleOptions{Draft: true})
-	testdb.InsertArticle(t, rt, source, started, "Gone", "gone", testdb.ArticleOptions{Inactive: true})
+	testdb.InsertArticle(t, rt, source, started, "Gone", "gone", testdb.ArticleOptions{Deleted: true})
 	invoices := testdb.InsertArticle(t, rt, source, billing, "Invoices", "invoices", testdb.ArticleOptions{BodyHTML: "<p>About invoices.</p>"})
 	testdb.InsertArticle(t, rt, source, draftSection, "Hidden", "hidden", testdb.ArticleOptions{BodyHTML: "<p>In a draft section.</p>"})
-	deletedSection := testdb.InsertSection(t, rt, source, "Old", "old", testdb.ArticleOptions{Inactive: true})
+	deletedSection := testdb.InsertSection(t, rt, source, "Old", "old", testdb.ArticleOptions{Deleted: true})
 	testdb.InsertArticle(t, rt, source, deletedSection, "Orphan", "orphan", testdb.ArticleOptions{BodyHTML: "<p>In a deleted section.</p>"})
 
 	// another workspace's articles are never ours
