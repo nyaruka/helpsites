@@ -1,3 +1,7 @@
+## v26.3.19 (2026-12-03)
+ * Read deleted_on to tell whether a channel is deleted, and test that a site's chat channel resolves and a deleted one doesn't
+ * Update test database dump and stop writing knowledge_article.is_active in tests
+
 ## v26.3.18 (2026-12-01)
  * Read deleted_on for knowledge sources and articles, and test that a deleted source or section hides its site and articles
 
