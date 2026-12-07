@@ -1,3 +1,8 @@
+## v26.3.20 (2026-12-07)
+ * Make DomainsRefresh a duration
+ * Let Code Review run on PRs opened by the Roost agents
+ * Stop naming channels_channel.is_active in tests
+
 ## v26.3.19 (2026-12-03)
  * Read deleted_on to tell whether a channel is deleted, and test that a site's chat channel resolves and a deleted one doesn't
  * Update test database dump and stop writing knowledge_article.is_active in tests
