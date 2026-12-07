@@ -2,6 +2,7 @@ package runtime_test
 
 import (
 	"testing"
+	"time"
 
 	"github.com/nyaruka/helpsites/v26/runtime"
 	"github.com/stretchr/testify/assert"
@@ -21,6 +22,13 @@ func TestConfig(t *testing.T) {
 	cfg.DBMaxOpenConns = 0
 	assert.ErrorContains(t, cfg.Parse(), "DBMaxOpenConns")
 	cfg.DBMaxOpenConns = 8
+
+	assert.Equal(t, 30*time.Second, cfg.DomainsRefresh)
+
+	cfg.DomainsRefresh = 500 * time.Millisecond
+	assert.ErrorContains(t, cfg.Parse(), "DomainsRefresh")
+	cfg.DomainsRefresh = time.Second
+	require.NoError(t, cfg.Parse())
 
 	assert.Equal(t, "TembaCerts", cfg.CertsTable())
 

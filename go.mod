@@ -12,7 +12,7 @@ require (
 	github.com/gomodule/redigo v1.9.3
 	github.com/google/uuid v1.6.0
 	github.com/lib/pq v1.12.3
-	github.com/nyaruka/ezconf v0.8.0
+	github.com/nyaruka/ezconf v0.9.0
 	github.com/nyaruka/gocommon v1.96.1
 	github.com/nyaruka/vkutil v0.31.0
 	github.com/stretchr/testify v1.12.1
