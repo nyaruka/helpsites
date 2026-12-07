@@ -97,7 +97,7 @@ func (m *Manager) Start() error {
 		return err
 	}
 
-	interval := time.Duration(m.rt.Config.DomainsRefresh) * time.Second
+	interval := m.rt.Config.DomainsRefresh
 
 	m.wg.Add(1)
 	go func() {

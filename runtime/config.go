@@ -2,6 +2,7 @@ package runtime
 
 import (
 	"log/slog"
+	"time"
 
 	"github.com/nyaruka/helpsites/v26/utils"
 )
@@ -32,12 +33,12 @@ type Config struct {
 	InternalAddress string `help:"the address the internal listener will bind to, empty means all interfaces"`
 	InternalPort    int    `help:"the port the internal listener will listen on"`
 
-	TLSMode           string `validate:"eq=acme|eq=selfsigned"      help:"how certificates are obtained: acme, or selfsigned for local development"`
-	ACMECA            string `validate:"eq=production|eq=staging"   help:"which Let's Encrypt CA to use: production, or staging while testing a deployment"`
-	ACMEEmail         string `validate:"omitempty,email"            help:"the contact email for the ACME account, where the CA writes about certificates it couldn't renew"`
-	DynamoTablePrefix string `help:"the prefix of the DynamoDB table names, e.g. Temba keeps certificates in TembaCerts"`
-	DynamoEndpoint    string `help:"DynamoDB service endpoint, empty for the SDK default"`
-	DomainsRefresh    int    `validate:"min=1"                      help:"how often, in seconds, the set of verified site domains is reloaded from the database"`
+	TLSMode           string        `validate:"eq=acme|eq=selfsigned"      help:"how certificates are obtained: acme, or selfsigned for local development"`
+	ACMECA            string        `validate:"eq=production|eq=staging"   help:"which Let's Encrypt CA to use: production, or staging while testing a deployment"`
+	ACMEEmail         string        `validate:"omitempty,email"            help:"the contact email for the ACME account, where the CA writes about certificates it couldn't renew"`
+	DynamoTablePrefix string        `help:"the prefix of the DynamoDB table names, e.g. Temba keeps certificates in TembaCerts"`
+	DynamoEndpoint    string        `help:"DynamoDB service endpoint, empty for the SDK default"`
+	DomainsRefresh    time.Duration `validate:"min=1s"                     help:"how often the set of verified site domains is reloaded from the database"`
 
 	AppHost           string `help:"the host of the platform itself, which the chat widget on a site is loaded from and talks to"`
 	StorageURL        string `validate:"required,url"  help:"the base URL uploaded images are served from, which an article's storage: images resolve against"`
@@ -69,7 +70,7 @@ func NewDefaultConfig() *Config {
 		TLSMode:           TLSModeACME,
 		ACMECA:            ACMECAProduction,
 		DynamoTablePrefix: "Temba",
-		DomainsRefresh:    30,
+		DomainsRefresh:    30 * time.Second,
 
 		AppHost: "localhost.textit.com",
 
