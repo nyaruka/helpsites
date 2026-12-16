@@ -12,18 +12,18 @@ jobs:
     name: Test
     runs-on: ubuntu-latest
     container:
-      image: golang:1.27-trixie
+      image: mirror.gcr.io/library/golang:1.27-trixie
 
     services:
       valkey:
-        image: valkey/valkey:8.1-alpine
+        image: mirror.gcr.io/valkey/valkey:8.1-alpine
         env:
           # enough databases for test claims to be coordinated (see testsuite/valkey.go)
           VALKEY_EXTRA_FLAGS: --databases 64
         ports:
           - 6379:6379
       postgres:
-        image: pgvector/pgvector:0.8.3-pg18
+        image: mirror.gcr.io/pgvector/pgvector:0.8.3-pg18
         env:
           POSTGRES_DB: helpsites_test
           POSTGRES_USER: helpsites_test
@@ -32,7 +32,7 @@ jobs:
           - 5432:5432
         options: --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5
       dynamodb:
-        image: amazon/dynamodb-local:3.3.1
+        image: mirror.gcr.io/amazon/dynamodb-local:3.3.1
         ports:
           - 8000:8000
 
