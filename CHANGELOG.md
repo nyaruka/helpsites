@@ -1,3 +1,9 @@
+## v26.3.21 (2026-12-17)
+ * Update gocommon to v1.102.2, phonenumbers to v2.1.2 and other dependencies
+ * Use a GitHub App token for CLA signatures instead of a personal access token
+ * Pull CI images through mirror.gcr.io
+ * Limit the permissions of workflow tokens
+
 ## v26.3.20 (2026-12-07)
  * Make DomainsRefresh a duration
  * Let Code Review run on PRs opened by the Roost agents
